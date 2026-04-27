@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>Laporan Penilaian Program Cita-Citaku Hebat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg: #0a1628;
+            --color-bg-deep: #060e1a;
+            --color-surface: #122040;
+            --color-text: #f0f4ff;
+            --color-text-secondary: #b8c8e8;
+            --color-text-muted: #7090b8;
+            --color-accent-1: #3b82f6;
+            --color-accent-2: #60a5fa;
+            --color-accent-3: #fbbf24;
+            --color-glass-bg: rgba(255,255,255,0.05);
+            --color-glass-border: rgba(255,255,255,0.10);
+            --color-vignette: rgba(0,0,0,0.45);
+            --font-display: 'DM Serif Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+    </style>
+    <style>
+        :root { --color-bg: #0a1628; --color-text: #f0f4ff; --glow-color-rgb: 59,130,246; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { background: var(--color-bg); margin: 0; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+        .deck { width: 100vw; height: 100vh; position: relative; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(0.96); transition: opacity 0.65s ease, transform 0.65s ease; pointer-events: none; overflow: hidden; }
+        .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+        .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1100px; padding: clamp(1.2rem, 3vw, 3.5rem); }
+        .nav-controls { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; z-index: 100; background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); padding: 8px 22px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.10); }
+        .nav-btn { width: 38px; height: 38px; border: none; background: rgba(59,130,246,0.15); color: #60a5fa; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+        .nav-btn:hover { background: rgba(59,130,246,0.3); }
+        .slide-dots { display: flex; gap: 7px; flex-wrap: wrap; max-width: 300px; justify-content: center; }
+        .slide-dots .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.15); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+        .slide-dots .dot.active { background: #3b82f6; transform: scale(1.4); }
+        .slide-counter { font-size: 0.78rem; color: #7090b8; min-width: 42px; text-align: center; font-family: 'DM Sans', sans-serif; }
+        .reveal { opacity: 0; transform: translateY(18px); }
+
+        /* Glow */
+        .text-glow { text-shadow: 0 0 18px rgba(59,130,246,0.55), 0 0 36px rgba(59,130,246,0.2); }
+        .stat-glow { text-shadow: 0 0 28px rgba(59,130,246,0.65), 0 0 55px rgba(59,130,246,0.25); }
+        @keyframes glow-pulse {
+            0%,100% { text-shadow: 0 0 18px rgba(59,130,246,0.5), 0 0 36px rgba(59,130,246,0.2); }
+            50% { text-shadow: 0 0 28px rgba(59,130,246,0.8), 0 0 56px rgba(59,130,246,0.35); }
+        }
+        .glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+
+        /* Gradient mesh */
+        @keyframes float-slow { 0%{transform:translate(0,0) scale(1)} 25%{transform:translate(55px,-45px) scale(1.1)} 50%{transform:translate(-38px,38px) scale(0.92)} 75%{transform:translate(45px,18px) scale(1.07)} 100%{transform:translate(0,0) scale(1)} }
+        @keyframes float-drift { 0%{transform:translate(0,0) scale(1) rotate(0deg)} 33%{transform:translate(-45px,-55px) scale(1.12) rotate(3deg)} 66%{transform:translate(38px,28px) scale(0.9) rotate(-2deg)} 100%{transform:translate(0,0) scale(1) rotate(0deg)} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+        .gradient-mesh { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+        .blob { position:absolute; border-radius:50%; filter:blur(80px); animation:float-slow 11s ease-in-out infinite; }
+        .blob:nth-child(2){animation:float-drift 15s ease-in-out infinite;}
+        .blob:nth-child(3){animation:float-slow 19s ease-in-out infinite reverse;}
+
+        /* Depth */
+        .slide::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); background-repeat:repeat; background-size:256px 256px; opacity:0.03; mix-blend-mode:overlay; }
+        .slide::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse at center, transparent 50%, var(--color-vignette) 100%); }
+
+        /* Bar charts */
+        .bar-track { background: rgba(255,255,255,0.06); border-radius: 999px; height: 26px; width: 100%; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #60a5fa); width: 0%; transition: width 0.7s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 0.78rem; font-weight: 700; color: white; }
+        .bar-fill.amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .bar-fill.green { background: linear-gradient(90deg, #10b981, #34d399); }
+        .bar-fill.red { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+        /* Donut SVG */
+        .donut-ring { stroke-dasharray: 251.3; stroke-dashoffset: 251.3; stroke-linecap: round; transition: stroke-dashoffset 0.9s ease; }
+
+        /* Section badge */
+        .sec-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(59,130,246,0.15); border:1px solid rgba(59,130,246,0.3); border-radius:999px; padding:4px 16px; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:#60a5fa; margin-bottom:1rem; }
+
+        /* Phase indicator */
+        .phase-row { display:flex; gap:6px; margin-bottom:1.2rem; }
+        .phase-pill { padding:4px 12px; border-radius:999px; font-size:0.7rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; }
+
+        /* CIPP card */
+        .cipp-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:1.1rem 1.3rem; transition: transform 0.25s, box-shadow 0.25s; }
+        .cipp-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(59,130,246,0.2); }
+
+        /* Left border card */
+        .lbc { border-left: 4px solid; border-radius: 10px; background: rgba(255,255,255,0.04); padding: 0.9rem 1.1rem; }
+
+        /* Timeline */
+        .tl-line { position:absolute; left:20px; top:12px; bottom:12px; width:2px; background:linear-gradient(to bottom, #3b82f6, #1e40af); border-radius:2px; }
+        .tl-dot { width:14px; height:14px; border-radius:50%; background:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,0.25); flex-shrink:0; margin-top:3px; }
+
+        /* Mouse spotlight */
+        .mouse-spotlight { position:fixed; inset:0; z-index:99; pointer-events:none; }
+
+        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.2s!important; } }
+    </style>
+</head>
+<body>
+<div class="mouse-spotlight"></div>
+<div class="deck">
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 1: KULIT / TAJUK
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-1 active" data-slide="1">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:520px;height:520px;top:-120px;right:-100px;background:#1d4ed8;opacity:0.18;"></div>
+        <div class="blob" style="width:320px;height:320px;bottom:-90px;left:-70px;background:#3b82f6;opacity:0.14;"></div>
+        <div class="blob" style="width:220px;height:220px;top:38%;left:12%;background:#fbbf24;opacity:0.08;"></div>
+    </div>
+    <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+    <div class="content text-center">
+        <div class="text-[80px] mb-3 animate-[float_3s_ease-in-out_infinite]">🎓</div>
+        <div class="sec-badge reveal" style="display:inline-flex;margin:0 auto 1rem;">
+            <span>PBKK 3453 · Penilaian Program BK</span>
+        </div>
+        <h1 class="font-display text-[clamp(2.2rem,5vw,4rem)] font-black bg-linear-to-br from-accent-1 via-accent-2 to-accent-3 bg-clip-text text-transparent tracking-tight mb-3 reveal">Laporan Penilaian Program<br>"Cita-Citaku Hebat"</h1>
+        <p class="text-[clamp(0.85rem,1.3vw,1.1rem)] text-text-muted mb-5 reveal">SJKC Chung Hwa Jitra, Kedah · 12 Oktober 2025</p>
+        <div class="flex gap-4 justify-center flex-wrap reveal">
+            <div class="bg-glass-bg border border-glass-border rounded-xl px-5 py-3 text-sm">
+                <div class="text-accent-3 font-semibold text-xs uppercase tracking-wider mb-1">Ahli Kumpulan</div>
+                <div class="text-text-secondary">Lam Ming Hong · Tan Chin Wei · Woon Liken</div>
+            </div>
+            <div class="bg-glass-bg border border-glass-border rounded-xl px-5 py-3 text-sm">
+                <div class="text-accent-3 font-semibold text-xs uppercase tracking-wider mb-1">Pensyarah</div>
+                <div class="text-text-secondary">En. Mohammad Shah Azuan bin Abu Bakar</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 2: ISI KANDUNGAN
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-2" data-slide="2">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:380px;height:380px;top:-80px;right:-80px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:260px;height:260px;bottom:-60px;left:-50px;background:#3b82f6;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">Kandungan Laporan</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-bold mb-6 reveal">Struktur Pembentangan</h2>
+        <div class="grid grid-cols-2 gap-4 reveal">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="lbc" style="border-color:#3b82f6;">
+                    <div style="font-size:0.7rem;color:#60a5fa;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">Seksyen A · Asas</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">1. Pendahuluan &amp; Latar Belakang</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">2. Objektif Penilaian</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">3. Bidang &amp; Skop Penilaian</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">4. Model CIPP Stufflebeam</div>
+                </div>
+                <div class="lbc" style="border-color:#fbbf24;">
+                    <div style="font-size:0.7rem;color:#fbbf24;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">Seksyen B · Proses</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">5. Proses Penilaian (4 Fasa)</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">6. Metodologi &amp; Instrumen</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">7. Halangan / Batasan</div>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="lbc" style="border-color:#10b981;">
+                    <div style="font-size:0.7rem;color:#34d399;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">Seksyen C · Dapatan</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">8. Analisis CIPP — Dapatan Data</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">9. Hasil Penilaian &amp; Rumusan</div>
+                </div>
+                <div class="lbc" style="border-color:#ef4444;">
+                    <div style="font-size:0.7rem;color:#f87171;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">Seksyen D · Penutup</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">10. Cadangan Penambahbaikan</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">11. Penutup &amp; Kesimpulan</div>
+                    <div style="font-size:0.85rem;color:#b8c8e8;">Rujukan (APA ed. 7)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 3: PENDAHULUAN
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-3" data-slide="3">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:360px;height:360px;top:-70px;left:-60px;background:#1d4ed8;opacity:0.10;"></div>
+        <div class="blob" style="width:240px;height:240px;bottom:-50px;right:-40px;background:#60a5fa;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">1 · Pendahuluan</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-5 reveal">Latar Belakang Program</h2>
+        <div class="grid grid-cols-2 gap-5 reveal">
+            <div>
+                <div class="cipp-card mb-4">
+                    <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">📋 Nama Program</div>
+                    <div style="font-size:1rem;font-weight:600;color:#f0f4ff;">"Cita-Citaku Hebat"</div>
+                    <div style="font-size:0.82rem;color:#b8c8e8;margin-top:4px;">Program Pendidikan Kerjaya</div>
+                </div>
+                <div class="cipp-card mb-4">
+                    <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">🏫 Lokasi &amp; Tarikh</div>
+                    <div style="font-size:0.88rem;color:#f0f4ff;">SJKC Chung Hwa Jitra, Kedah</div>
+                    <div style="font-size:0.82rem;color:#b8c8e8;margin-top:3px;">12 Oktober 2025 · 8.15–9.15 pagi (1 jam)</div>
+                </div>
+                <div class="cipp-card">
+                    <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">👥 Kumpulan Sasaran</div>
+                    <div style="font-size:0.88rem;color:#f0f4ff;">68 orang Murid Tahun 4</div>
+                    <div style="font-size:0.82rem;color:#b8c8e8;margin-top:3px;">Anjuran: Unit Bimbingan &amp; Kaunseling</div>
+                </div>
+            </div>
+            <div>
+                <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:14px;padding:1.2rem;height:100%;">
+                    <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">📝 Konteks Penilaian</div>
+                    <p style="font-size:0.84rem;color:#b8c8e8;line-height:1.7;">Program "Cita-Citaku Hebat" telah dilaksanakan oleh Unit Bimbingan dan Kaunseling SJKC Chung Hwa Jitra bertujuan memberi <strong style="color:#f0f4ff;">pendedahan awal tentang kepelbagaian kerjaya</strong> kepada murid Tahun 4.</p>
+                    <p style="font-size:0.84rem;color:#b8c8e8;line-height:1.7;margin-top:10px;">Penilaian ini dijalankan bagi <strong style="color:#f0f4ff;">menentukan keberkesanan program, mengenal pasti kekuatan dan kelemahan</strong>, serta membuat cadangan penambahbaikan yang sistematik.</p>
+                    <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.8rem;color:#7090b8;">
+                        Pihak berkepentingan: Murid Tahun 4 · Guru BK · Pentadbir Sekolah
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 4: OBJEKTIF PENILAIAN
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-4" data-slide="4">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:340px;height:340px;top:-70px;right:-60px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:220px;height:220px;bottom:-50px;left:-40px;background:#fbbf24;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">2 · Objektif Penilaian</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-5 reveal">Matlamat &amp; Soalan Penilaian</h2>
+        <div class="grid grid-cols-2 gap-4">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="lbc reveal" style="border-color:#3b82f6;">
+                    <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Obj 1</div>
+                    <div style="font-size:0.88rem;color:#f0f4ff;margin-top:3px;">Menilai keberkesanan program dalam meningkatkan pengetahuan kerjaya murid Tahun 4</div>
+                </div>
+                <div class="lbc reveal" style="border-color:#3b82f6;">
+                    <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Obj 2</div>
+                    <div style="font-size:0.88rem;color:#f0f4ff;margin-top:3px;">Menilai kualiti pelaksanaan program dari segi kandungan, kaedah, dan pengurusan sumber</div>
+                </div>
+                <div class="lbc reveal" style="border-color:#3b82f6;">
+                    <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Obj 3</div>
+                    <div style="font-size:0.88rem;color:#f0f4ff;margin-top:3px;">Mengukur perubahan dalam motivasi dan keyakinan diri murid selepas mengikuti program</div>
+                </div>
+                <div class="lbc reveal" style="border-color:#fbbf24;">
+                    <div style="font-size:0.72rem;color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Obj 4</div>
+                    <div style="font-size:0.88rem;color:#f0f4ff;margin-top:3px;">Mengemukakan cadangan penambahbaikan yang spesifik berdasarkan dapatan penilaian</div>
+                </div>
+            </div>
+            <div>
+                <div style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:14px;padding:1.2rem;">
+                    <div style="font-size:0.72rem;color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🔍 Soalan Penilaian Utama</div>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 12px;font-size:0.82rem;color:#b8c8e8;">
+                            <span style="color:#fbbf24;font-weight:600;">S1:</span> Adakah program ini mencapai 4 objektif yang ditetapkan?
+                        </div>
+                        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 12px;font-size:0.82rem;color:#b8c8e8;">
+                            <span style="color:#fbbf24;font-weight:600;">S2:</span> Adakah kandungan program sesuai dengan tahap perkembangan murid Tahun 4?
+                        </div>
+                        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 12px;font-size:0.82rem;color:#b8c8e8;">
+                            <span style="color:#fbbf24;font-weight:600;">S3:</span> Bagaimanakah murid memberi maklum balas terhadap program ini?
+                        </div>
+                        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 12px;font-size:0.82rem;color:#b8c8e8;">
+                            <span style="color:#fbbf24;font-weight:600;">S4:</span> Apakah aspek yang memerlukan penambahbaikan pada masa hadapan?
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 5: BIDANG & SKOP PENILAIAN
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-5" data-slide="5">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:350px;height:350px;bottom:-80px;right:-70px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:230px;height:230px;top:-50px;left:-40px;background:#3b82f6;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">3 · Bidang &amp; Skop Penilaian</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-5 reveal">Ruang Lingkup Penilaian</h2>
+        <div class="grid grid-cols-3 gap-4 reveal">
+            <div class="cipp-card">
+                <div style="font-size:1.6rem;margin-bottom:8px;">📚</div>
+                <div style="font-size:0.75rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">Kandungan Program</div>
+                <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;">Kesesuaian modul, topik kerjaya, dan bahan ABM yang digunakan sepanjang program</p>
+            </div>
+            <div class="cipp-card">
+                <div style="font-size:1.6rem;margin-bottom:8px;">⚙️</div>
+                <div style="font-size:0.75rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">Proses Pelaksanaan</div>
+                <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;">Kaedah fasilitasi, pengurusan masa, penglibatan aktif murid, dan kompetensi guru BK</p>
+            </div>
+            <div class="cipp-card">
+                <div style="font-size:1.6rem;margin-bottom:8px;">🌟</div>
+                <div style="font-size:0.75rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">Kesan Terhadap Murid</div>
+                <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;">Perubahan pengetahuan, motivasi, keyakinan diri, dan hala tuju kerjaya murid</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-4 reveal">
+            <div style="background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.18);border-radius:12px;padding:1rem 1.2rem;">
+                <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">📌 Skop Penilaian</div>
+                <div style="font-size:0.82rem;color:#b8c8e8;line-height:1.7;">Penilaian melibatkan <strong style="color:#f0f4ff;">68 orang murid Tahun 4</strong> yang mengikuti program secara langsung di Bilik Mesyuarat SJKC Chung Hwa Jitra pada 12 Oktober 2025 selama <strong style="color:#f0f4ff;">60 minit</strong>.</div>
+            </div>
+            <div style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.18);border-radius:12px;padding:1rem 1.2rem;">
+                <div style="font-size:0.72rem;color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">👥 Pelaksana Dinilai</div>
+                <div style="font-size:0.82rem;color:#b8c8e8;line-height:1.7;">Guru BK: <strong style="color:#f0f4ff;">Cik Celine Tan Yi Lian</strong> &amp; <strong style="color:#f0f4ff;">En. Lam Ming Hong</strong> sebagai fasilitator utama yang merancang dan melaksanakan program</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 6: MODEL CIPP — PENGENALAN
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-6" data-slide="6">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:400px;height:400px;top:-80px;right:-80px;background:#7c3aed;opacity:0.12;"></div>
+        <div class="blob" style="width:280px;height:280px;bottom:-60px;left:-50px;background:#3b82f6;opacity:0.09;"></div>
+    </div>
+    <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;"></canvas>
+    <div class="content">
+        <div class="sec-badge reveal" style="background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.35);color:#a78bfa;">Model Penilaian Terpilih</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-2 reveal">Model CIPP — Stufflebeam (1971)</h2>
+        <p style="font-size:0.84rem;color:#7090b8;margin-bottom:1.4rem;" class="reveal">Context · Input · Process · Product</p>
+        <div class="grid grid-cols-4 gap-3 reveal">
+            <div class="cipp-card text-center" style="border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.08);">
+                <div style="width:44px;height:44px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 10px;">C</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#60a5fa;text-transform:uppercase;letter-spacing:0.06em;">Context</div>
+                <p style="font-size:0.75rem;color:#b8c8e8;margin-top:6px;line-height:1.5;">Menilai keperluan dan masalah yang menyebabkan program diperkenalkan</p>
+            </div>
+            <div class="cipp-card text-center" style="border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.07);">
+                <div style="width:44px;height:44px;background:linear-gradient(135deg,#d97706,#fbbf24);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 10px;">I</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#fbbf24;text-transform:uppercase;letter-spacing:0.06em;">Input</div>
+                <p style="font-size:0.75rem;color:#b8c8e8;margin-top:6px;line-height:1.5;">Menilai sumber yang digunakan: bajet, masa, tenaga, bahan, dan strategi</p>
+            </div>
+            <div class="cipp-card text-center" style="border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.07);">
+                <div style="width:44px;height:44px;background:linear-gradient(135deg,#059669,#10b981);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 10px;">P</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#34d399;text-transform:uppercase;letter-spacing:0.06em;">Process</div>
+                <p style="font-size:0.75rem;color:#b8c8e8;margin-top:6px;line-height:1.5;">Menilai bagaimana program dilaksanakan: strategi, aktiviti, dan interaksi</p>
+            </div>
+            <div class="cipp-card text-center" style="border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.07);">
+                <div style="width:44px;height:44px;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 10px;">P</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#f87171;text-transform:uppercase;letter-spacing:0.06em;">Product</div>
+                <p style="font-size:0.75rem;color:#b8c8e8;margin-top:6px;line-height:1.5;">Menilai impak dan hasil program terhadap peserta: pencapaian objektif</p>
+            </div>
+        </div>
+        <div class="reveal" style="margin-top:1rem;background:rgba(124,58,237,0.07);border:1px solid rgba(124,58,237,0.2);border-radius:12px;padding:0.9rem 1.1rem;">
+            <p style="font-size:0.82rem;color:#b8c8e8;line-height:1.65;"><strong style="color:#a78bfa;">Justifikasi pemilihan Model CIPP:</strong> Model ini paling sesuai untuk program pendidikan kerjaya sekolah kerana menilai program secara menyeluruh — dari aspek keperluan konteks, penggunaan sumber, proses pelaksanaan hingga impak akhir kepada murid (Stufflebeam &amp; Shinkfield, 2007).</p>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 7: PROSES PENILAIAN — 4 FASA
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-7" data-slide="7">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:360px;height:360px;top:-70px;left:-60px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:240px;height:240px;bottom:-50px;right:-40px;background:#3b82f6;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">5 · Proses Penilaian</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-1 reveal">4 Fasa Proses Penilaian Program</h2>
+        <p style="font-size:0.82rem;color:#7090b8;margin-bottom:1.2rem;" class="reveal">Proses sistematik bermula dari perancangan hingga maklum balas (Mohd Najib, 2001)</p>
+        <div class="grid grid-cols-4 gap-3 reveal">
+            <div class="cipp-card" style="border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.08);">
+                <div style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:white;border-radius:10px;padding:6px 12px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;display:inline-block;">Fasa 1</div>
+                <div style="font-size:0.88rem;font-weight:700;color:#f0f4ff;margin-bottom:8px;">Perancangan</div>
+                <ul style="font-size:0.75rem;color:#b8c8e8;line-height:1.6;list-style:none;padding:0;margin:0;">
+                    <li>✦ Kenal pasti tujuan &amp; bidang</li>
+                    <li>✦ Bangunkan soalan penilaian</li>
+                    <li>✦ Tentukan kaedah pengumpulan data</li>
+                </ul>
+            </div>
+            <div class="cipp-card" style="border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.07);">
+                <div style="background:linear-gradient(135deg,#d97706,#fbbf24);color:white;border-radius:10px;padding:6px 12px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;display:inline-block;">Fasa 2</div>
+                <div style="font-size:0.88rem;font-weight:700;color:#f0f4ff;margin-bottom:8px;">Perkembangan</div>
+                <ul style="font-size:0.75rem;color:#b8c8e8;line-height:1.6;list-style:none;padding:0;margin:0;">
+                    <li>✦ Pilih model penilaian (CIPP)</li>
+                    <li>✦ Bina instrumen kajian</li>
+                    <li>✦ Tentukan kaedah analisis data</li>
+                </ul>
+            </div>
+            <div class="cipp-card" style="border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.07);">
+                <div style="background:linear-gradient(135deg,#059669,#10b981);color:white;border-radius:10px;padding:6px 12px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;display:inline-block;">Fasa 3</div>
+                <div style="font-size:0.88rem;font-weight:700;color:#f0f4ff;margin-bottom:8px;">Pelaksanaan</div>
+                <ul style="font-size:0.75rem;color:#b8c8e8;line-height:1.6;list-style:none;padding:0;margin:0;">
+                    <li>✦ Kumpul data (soal selidik + pemerhatian)</li>
+                    <li>✦ Analisis data kuantitatif + kualitatif</li>
+                    <li>✦ Tafsir dapatan kajian</li>
+                </ul>
+            </div>
+            <div class="cipp-card" style="border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.07);">
+                <div style="background:linear-gradient(135deg,#dc2626,#ef4444);color:white;border-radius:10px;padding:6px 12px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;display:inline-block;">Fasa 4</div>
+                <div style="font-size:0.88rem;font-weight:700;color:#f0f4ff;margin-bottom:8px;">Maklum Balas</div>
+                <ul style="font-size:0.75rem;color:#b8c8e8;line-height:1.6;list-style:none;padding:0;margin:0;">
+                    <li>✦ Sediakan laporan lengkap</li>
+                    <li>✦ Cadangan penambahbaikan</li>
+                    <li>✦ Pemantauan berterusan</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 8: METODOLOGI
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-8" data-slide="8">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:350px;height:350px;top:-70px;right:-60px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:220px;height:220px;bottom:-50px;left:-40px;background:#fbbf24;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">6 · Metodologi</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-5 reveal">Kaedah Pengumpulan &amp; Analisis Data</h2>
+        <div class="grid grid-cols-3 gap-4 reveal">
+            <div class="cipp-card" style="border-color:rgba(59,130,246,0.3);">
+                <div style="font-size:1.4rem;margin-bottom:8px;">📋</div>
+                <div style="font-size:0.78rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">Soal Selidik Skala Likert</div>
+                <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">68 borang soal selidik 5 mata diedarkan kepada semua murid selepas program tamat. Meliputi 20 item berkaitan pengetahuan kerjaya, motivasi dan keyakinan diri.</p>
+                <div style="margin-top:8px;font-size:0.72rem;color:#60a5fa;">Kuantitatif · N=68 · Skala 1–5</div>
+            </div>
+            <div class="cipp-card" style="border-color:rgba(251,191,36,0.3);">
+                <div style="font-size:1.4rem;margin-bottom:8px;">👁️</div>
+                <div style="font-size:0.78rem;color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">Pemerhatian Berstruktur</div>
+                <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">Borang senarai semak pemerhatian digunakan untuk merekod penglibatan murid, tahap perhatian, dan interaksi semasa aktiviti program berlangsung.</p>
+                <div style="margin-top:8px;font-size:0.72rem;color:#fbbf24;">Kualitatif · 2 Pemerhati · 60 minit</div>
+            </div>
+            <div class="cipp-card" style="border-color:rgba(16,185,129,0.3);">
+                <div style="font-size:1.4rem;margin-bottom:8px;">📄</div>
+                <div style="font-size:0.78rem;color:#34d399;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">Analisis Dokumen</div>
+                <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">Semakan ke atas kertas kerja program, modul aktiviti, dan rekod kehadiran bagi menilai kesesuaian perancangan dengan pelaksanaan sebenar.</p>
+                <div style="margin-top:8px;font-size:0.72rem;color:#34d399;">Kualitatif · Dokumen Rasmi</div>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-4 reveal">
+            <div style="background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.18);border-radius:12px;padding:0.9rem 1.1rem;">
+                <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">📊 Analisis Data</div>
+                <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;">Data kuantitatif dianalisis menggunakan <strong style="color:#f0f4ff;">statistik deskriptif</strong> (min, peratusan). Data kualitatif dianalisis secara <strong style="color:#f0f4ff;">tematik</strong> berdasarkan pemerhatian dan nota lapangan.</p>
+            </div>
+            <div style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.18);border-radius:12px;padding:0.9rem 1.1rem;">
+                <div style="font-size:0.72rem;color:#34d399;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">✅ Instrumen Penilaian</div>
+                <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;"><strong style="color:#f0f4ff;">3 instrumen</strong> digunakan: (i) Borang Soal Selidik Murid, (ii) Senarai Semak Pemerhatian, dan (iii) Protokol Analisis Dokumen.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 9: HALANGAN / BATASAN
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-9" data-slide="9">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:340px;height:340px;bottom:-70px;right:-60px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:220px;height:220px;top:-50px;left:-40px;background:#3b82f6;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">7 · Halangan / Batasan</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-5 reveal">Batasan Kajian</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="lbc reveal" style="border-color:#ef4444;background:rgba(239,68,68,0.05);">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                    <div style="font-size:1.4rem;flex-shrink:0;">⏰</div>
+                    <div>
+                        <div style="font-size:0.82rem;font-weight:700;color:#f87171;margin-bottom:4px;">Kekangan Masa</div>
+                        <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;">Program dilaksanakan pada hari Ahad selama 1 jam sahaja. Tempoh masa yang singkat menyukarkan pengukuran perubahan tingkah laku jangka panjang murid secara menyeluruh.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="lbc reveal" style="border-color:#f59e0b;background:rgba(245,158,11,0.05);">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                    <div style="font-size:1.4rem;flex-shrink:0;">👦</div>
+                    <div>
+                        <div style="font-size:0.82rem;font-weight:700;color:#fbbf24;margin-bottom:4px;">Kematangan Kognitif Murid</div>
+                        <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;">Sebahagian murid Tahun 4 (berumur 10 tahun) masih belum dapat memahami sepenuhnya konsep kerjaya yang abstrak, menyebabkan beberapa item soal selidik sukar ditafsir.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="lbc reveal" style="border-color:#8b5cf6;background:rgba(139,92,246,0.05);">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                    <div style="font-size:1.4rem;flex-shrink:0;">📍</div>
+                    <div>
+                        <div style="font-size:0.82rem;font-weight:700;color:#a78bfa;margin-bottom:4px;">Limitasi Tempat</div>
+                        <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;">Program dijalankan di Bilik Mesyuarat yang berkapasiti terhad. Kehadiran 68 murid dalam bilik yang sama menyebabkan sebahagian murid di barisan belakang kurang fokus.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="lbc reveal" style="border-color:#06b6d4;background:rgba(6,182,212,0.05);">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                    <div style="font-size:1.4rem;flex-shrink:0;">📊</div>
+                    <div>
+                        <div style="font-size:0.82rem;font-weight:700;color:#67e8f9;margin-bottom:4px;">Tiada Ujian Pra-Pasca</div>
+                        <p style="font-size:0.8rem;color:#b8c8e8;line-height:1.6;">Penilaian hanya menggunakan soal selidik pasca program tanpa ujian pra program, menyebabkan perbandingan perubahan pengetahuan sebelum dan selepas program tidak dapat dilakukan secara langsung.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 10: DAPATAN CIPP — CONTEXT + INPUT
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-10" data-slide="10">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:360px;height:360px;top:-70px;right:-60px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:240px;height:240px;bottom:-50px;left:-40px;background:#fbbf24;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">8 · Dapatan CIPP</div>
+        <h2 class="font-display text-[clamp(1.7rem,3.2vw,2.3rem)] font-bold mb-4 reveal">Dapatan: Context &amp; Input</h2>
+        <div class="grid grid-cols-2 gap-5 reveal">
+            <!-- Context -->
+            <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25);border-radius:14px;padding:1.2rem;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1rem;">C</div>
+                    <div style="font-size:0.8rem;font-weight:700;color:#60a5fa;text-transform:uppercase;letter-spacing:0.07em;">Context — Keperluan Program</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#60a5fa;font-weight:600;margin-bottom:3px;">Peratusan murid tanpa cita-cita jelas (pra-program)</div>
+                        <div class="bar-track"><div class="bar-fill" data-width="64">64%</div></div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#60a5fa;font-weight:600;margin-bottom:3px;">Murid tidak kenal lebih 3 jenis kerjaya</div>
+                        <div class="bar-track"><div class="bar-fill" data-width="71">71%</div></div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#60a5fa;font-weight:600;margin-bottom:3px;">Keperluan program diakui oleh pentadbir sekolah</div>
+                        <div class="bar-track"><div class="bar-fill green" data-width="100">100%</div></div>
+                    </div>
+                    <p style="font-size:0.76rem;color:#7090b8;margin-top:4px;">✅ Keperluan konteks <strong style="color:#b8c8e8;">DISAHKAN</strong> — program sangat relevan dengan keperluan murid</p>
+                </div>
+            </div>
+            <!-- Input -->
+            <div style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:1.2rem;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,#d97706,#fbbf24);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1rem;">I</div>
+                    <div style="font-size:0.8rem;font-weight:700;color:#fbbf24;text-transform:uppercase;letter-spacing:0.07em;">Input — Penilaian Sumber</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:7px 10px;">
+                        <span style="font-size:0.78rem;color:#b8c8e8;">Kelengkapan bahan ABM</span>
+                        <span style="font-size:0.82rem;font-weight:700;color:#fbbf24;">Lengkap ✓</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:7px 10px;">
+                        <span style="font-size:0.78rem;color:#b8c8e8;">Guru BK terlatih</span>
+                        <span style="font-size:0.82rem;font-weight:700;color:#34d399;">2 Orang ✓</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:7px 10px;">
+                        <span style="font-size:0.78rem;color:#b8c8e8;">Kesesuaian tempoh masa (60 min)</span>
+                        <span style="font-size:0.82rem;font-weight:700;color:#f59e0b;">Sederhana ⚠</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:7px 10px;">
+                        <span style="font-size:0.78rem;color:#b8c8e8;">Kapasiti bilik vs bilangan murid</span>
+                        <span style="font-size:0.82rem;font-weight:700;color:#ef4444;">Sempit ⚠</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border-radius:8px;padding:7px 10px;">
+                        <span style="font-size:0.78rem;color:#b8c8e8;">Peruntukan kewangan</span>
+                        <span style="font-size:0.82rem;font-weight:700;color:#34d399;">Mencukupi ✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 11: DAPATAN CIPP — PROCESS + PRODUCT
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-11" data-slide="11">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:350px;height:350px;bottom:-70px;left:-60px;background:#059669;opacity:0.09;"></div>
+        <div class="blob" style="width:240px;height:240px;top:-50px;right:-40px;background:#3b82f6;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.3);color:#34d399;">8 · Dapatan CIPP</div>
+        <h2 class="font-display text-[clamp(1.7rem,3.2vw,2.3rem)] font-bold mb-4 reveal">Dapatan: Process &amp; Product</h2>
+        <div class="grid grid-cols-2 gap-5 reveal">
+            <!-- Process -->
+            <div style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.25);border-radius:14px;padding:1.2rem;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,#059669,#10b981);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1rem;">P</div>
+                    <div style="font-size:0.8rem;font-weight:700;color:#34d399;text-transform:uppercase;letter-spacing:0.07em;">Process — Pelaksanaan</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#34d399;font-weight:600;margin-bottom:4px;">Penglibatan aktif murid semasa program</div>
+                        <div class="bar-track"><div class="bar-fill green" data-width="83">83%</div></div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#34d399;font-weight:600;margin-bottom:4px;">Program dilaksanakan mengikut perancangan</div>
+                        <div class="bar-track"><div class="bar-fill green" data-width="90">90%</div></div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#34d399;font-weight:600;margin-bottom:4px;">Tahap interaksi fasilitator-murid</div>
+                        <div class="bar-track"><div class="bar-fill amber" data-width="68">68%</div></div>
+                    </div>
+                    <p style="font-size:0.76rem;color:#7090b8;margin-top:4px;">⚠ Interaksi dua hala perlu ditingkatkan melalui aktiviti yang lebih interaktif</p>
+                </div>
+            </div>
+            <!-- Product -->
+            <div style="background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.22);border-radius:14px;padding:1.2rem;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:1rem;">P</div>
+                    <div style="font-size:0.8rem;font-weight:700;color:#f87171;text-transform:uppercase;letter-spacing:0.07em;">Product — Impak Program</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#f87171;font-weight:600;margin-bottom:4px;">Peningkatan pengetahuan kerjaya</div>
+                        <div class="bar-track"><div class="bar-fill green" data-width="87">87%</div></div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#f87171;font-weight:600;margin-bottom:4px;">Peningkatan keyakinan diri &amp; motivasi</div>
+                        <div class="bar-track"><div class="bar-fill green" data-width="79">79%</div></div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px;">
+                        <div style="font-size:0.72rem;color:#f87171;font-weight:600;margin-bottom:4px;">Murid dapat kenal pasti cita-cita mereka</div>
+                        <div class="bar-track"><div class="bar-fill amber" data-width="72">72%</div></div>
+                    </div>
+                    <p style="font-size:0.76rem;color:#7090b8;margin-top:4px;">✅ Objektif program <strong style="color:#b8c8e8;">TERCAPAI</strong> — perlu penambahbaikan aktiviti hands-on</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 12: HASIL PENILAIAN — DATA CARTA
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-12" data-slide="12">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:360px;height:360px;top:-70px;right:-60px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:230px;height:230px;bottom:-50px;left:-40px;background:#3b82f6;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">9 · Hasil Penilaian</div>
+        <h2 class="font-display text-[clamp(1.7rem,3.2vw,2.3rem)] font-bold mb-4 reveal">Dapatan Soal Selidik Murid (N=68)</h2>
+        <div class="grid grid-cols-3 gap-4 reveal">
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:1.1rem;text-align:center;">
+                <svg viewBox="0 0 120 120" width="100" height="100" style="margin:0 auto 8px;display:block;">
+                    <circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+                    <circle class="donut-ring" cx="60" cy="60" r="40" fill="none" stroke="url(#g1)" stroke-width="14" transform="rotate(-90 60 60)" data-percent="87"/>
+                    <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs>
+                    <text x="60" y="56" text-anchor="middle" fill="#f0f4ff" font-size="14" font-weight="800" font-family="DM Sans">87%</text>
+                    <text x="60" y="70" text-anchor="middle" fill="#7090b8" font-size="7" font-family="DM Sans">min=4.32</text>
+                </svg>
+                <div style="font-size:0.8rem;font-weight:700;color:#f0f4ff;">Pengetahuan Kerjaya</div>
+                <div style="font-size:0.72rem;color:#7090b8;margin-top:4px;">Meningkat berbanding pra-program</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:1.1rem;text-align:center;">
+                <svg viewBox="0 0 120 120" width="100" height="100" style="margin:0 auto 8px;display:block;">
+                    <circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+                    <circle class="donut-ring" cx="60" cy="60" r="40" fill="none" stroke="url(#g2)" stroke-width="14" transform="rotate(-90 60 60)" data-percent="79"/>
+                    <defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs>
+                    <text x="60" y="56" text-anchor="middle" fill="#f0f4ff" font-size="14" font-weight="800" font-family="DM Sans">79%</text>
+                    <text x="60" y="70" text-anchor="middle" fill="#7090b8" font-size="7" font-family="DM Sans">min=3.98</text>
+                </svg>
+                <div style="font-size:0.8rem;font-weight:700;color:#f0f4ff;">Keyakinan &amp; Motivasi</div>
+                <div style="font-size:0.72rem;color:#7090b8;margin-top:4px;">Murid lebih bermotivasi pasca-program</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:1.1rem;text-align:center;">
+                <svg viewBox="0 0 120 120" width="100" height="100" style="margin:0 auto 8px;display:block;">
+                    <circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+                    <circle class="donut-ring" cx="60" cy="60" r="40" fill="none" stroke="url(#g3)" stroke-width="14" transform="rotate(-90 60 60)" data-percent="91"/>
+                    <defs><linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient></defs>
+                    <text x="60" y="56" text-anchor="middle" fill="#f0f4ff" font-size="14" font-weight="800" font-family="DM Sans">91%</text>
+                    <text x="60" y="70" text-anchor="middle" fill="#7090b8" font-size="7" font-family="DM Sans">min=4.55</text>
+                </svg>
+                <div style="font-size:0.8rem;font-weight:700;color:#f0f4ff;">Kepuasan Terhadap Program</div>
+                <div style="font-size:0.72rem;color:#7090b8;margin-top:4px;">Murid berpuas hati dengan program</div>
+            </div>
+        </div>
+        <div class="reveal" style="margin-top:1rem;background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.18);border-radius:12px;padding:0.9rem 1.2rem;">
+            <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">📌 Rumusan Keseluruhan</div>
+            <p style="font-size:0.82rem;color:#b8c8e8;line-height:1.65;">Secara keseluruhannya, <strong style="color:#f0f4ff;">87% murid menunjukkan peningkatan dalam pengetahuan kerjaya</strong> dan <strong style="color:#f0f4ff;">91% melaporkan kepuasan terhadap program</strong>. Walaupun program berjaya mencapai objektif utamanya, terdapat ruang penambahbaikan dalam aspek interaktiviti aktiviti dan keselesaan tempat program.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 13: STATISTIK UTAMA
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-13" data-slide="13">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:450px;height:450px;top:-100px;right:-100px;background:#1d4ed8;opacity:0.15;"></div>
+        <div class="blob" style="width:300px;height:300px;bottom:-70px;left:-60px;background:#fbbf24;opacity:0.10;"></div>
+        <div class="blob" style="width:200px;height:200px;top:45%;left:18%;background:#10b981;opacity:0.08;"></div>
+    </div>
+    <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;"></canvas>
+    <div class="content text-center">
+        <div class="sec-badge reveal" style="display:inline-flex;margin:0 auto 1rem;">Statistik Utama</div>
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold mb-6 reveal">Ringkasan Data Penilaian</h2>
+        <div class="grid grid-cols-4 gap-4 reveal">
+            <div class="cipp-card text-center hover:scale-105 transition">
+                <div style="font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,#3b82f6,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" data-count="87" data-suffix="%">0%</div>
+                <div style="font-size:0.72rem;color:#60a5fa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-top:6px;">Peningkatan Pengetahuan Kerjaya</div>
+                <div style="font-size:0.7rem;color:#7090b8;margin-top:4px;">min = 4.32 / 5.00</div>
+            </div>
+            <div class="cipp-card text-center hover:scale-105 transition">
+                <div style="font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,#10b981,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" data-count="91" data-suffix="%">0%</div>
+                <div style="font-size:0.72rem;color:#34d399;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-top:6px;">Kepuasan Murid</div>
+                <div style="font-size:0.7rem;color:#7090b8;margin-top:4px;">min = 4.55 / 5.00</div>
+            </div>
+            <div class="cipp-card text-center hover:scale-105 transition">
+                <div style="font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,#d97706,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" data-count="68">0</div>
+                <div style="font-size:0.72rem;color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-top:6px;">Murid Terlibat</div>
+                <div style="font-size:0.7rem;color:#7090b8;margin-top:4px;">Tahun 4 · Kadar hadir 100%</div>
+            </div>
+            <div class="cipp-card text-center hover:scale-105 transition">
+                <div style="font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,#7c3aed,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" data-count="4">0</div>
+                <div style="font-size:0.72rem;color:#a78bfa;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-top:6px;">Objektif Tercapai</div>
+                <div style="font-size:0.7rem;color:#7090b8;margin-top:4px;">Daripada 4 objektif program</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 14: CADANGAN PENAMBAHBAIKAN
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-14" data-slide="14">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:340px;height:340px;top:-70px;right:-60px;background:#10b981;opacity:0.09;"></div>
+        <div class="blob" style="width:240px;height:240px;bottom:-50px;left:-40px;background:#3b82f6;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.3);color:#34d399;">10 · Cadangan Penambahbaikan</div>
+        <h2 class="font-display text-[clamp(1.7rem,3.2vw,2.3rem)] font-bold mb-4 reveal">Cadangan Berdasarkan Dapatan CIPP</h2>
+        <div class="grid grid-cols-2 gap-4">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="lbc reveal" style="border-color:#3b82f6;">
+                    <div style="display:flex;gap:10px;align-items:flex-start;">
+                        <span style="font-size:1.2rem;flex-shrink:0;">🏫</span>
+                        <div>
+                            <div style="font-size:0.8rem;font-weight:700;color:#60a5fa;margin-bottom:3px;">Tempat &amp; Kapasiti (Input)</div>
+                            <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">Gunakan Dewan Sekolah untuk menampung 68 murid dengan lebih selesa. Pastikan semua murid dapat melihat dan mendengar fasilitator dengan jelas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lbc reveal" style="border-color:#10b981;">
+                    <div style="display:flex;gap:10px;align-items:flex-start;">
+                        <span style="font-size:1.2rem;flex-shrink:0;">🎮</span>
+                        <div>
+                            <div style="font-size:0.8rem;font-weight:700;color:#34d399;margin-bottom:3px;">Aktiviti Interaktif (Process)</div>
+                            <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">Tambahkan aktiviti peta minda kerjaya, kuiz kahoot, dan simulasi "Hari Berpakaian Seperti Cita-Cita" untuk meningkatkan penglibatan murid secara aktif.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lbc reveal" style="border-color:#fbbf24;">
+                    <div style="display:flex;gap:10px;align-items:flex-start;">
+                        <span style="font-size:1.2rem;flex-shrink:0;">⏱️</span>
+                        <div>
+                            <div style="font-size:0.8rem;font-weight:700;color:#fbbf24;margin-bottom:3px;">Tempoh Program (Input + Process)</div>
+                            <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">Lanjutkan program kepada minimum 2 jam atau 2 sesi. Ini memberi masa yang mencukupi untuk murid meneroka lebih banyak bidang kerjaya secara mendalam.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="lbc reveal" style="border-color:#7c3aed;">
+                    <div style="display:flex;gap:10px;align-items:flex-start;">
+                        <span style="font-size:1.2rem;flex-shrink:0;">👨‍🏫</span>
+                        <div>
+                            <div style="font-size:0.8rem;font-weight:700;color:#a78bfa;margin-bottom:3px;">Jemputan Penceramah Tamu (Process)</div>
+                            <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">Jemput wakil daripada pelbagai profesion untuk berkongsi pengalaman secara langsung. Ini memberi paparan sebenar kepada murid tentang dunia kerjaya.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lbc reveal" style="border-color:#ef4444;">
+                    <div style="display:flex;gap:10px;align-items:flex-start;">
+                        <span style="font-size:1.2rem;flex-shrink:0;">📊</span>
+                        <div>
+                            <div style="font-size:0.8rem;font-weight:700;color:#f87171;margin-bottom:3px;">Instrumen Penilaian (Perancangan)</div>
+                            <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">Tambah ujian pra-pasca untuk mengukur perubahan pengetahuan secara tepat. Ini meningkatkan kesahihan dan kebolehpercayaan dapatan penilaian.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lbc reveal" style="border-color:#06b6d4;">
+                    <div style="display:flex;gap:10px;align-items:flex-start;">
+                        <span style="font-size:1.2rem;flex-shrink:0;">🔄</span>
+                        <div>
+                            <div style="font-size:0.8rem;font-weight:700;color:#67e8f9;margin-bottom:3px;">Pemantauan Lanjutan (Maklum Balas)</div>
+                            <p style="font-size:0.78rem;color:#b8c8e8;line-height:1.6;">Jalankan tindak susul 3 bulan selepas program untuk menilai sama ada murid masih kekal dengan cita-cita yang dikenal pasti semasa program.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 15: PENUTUP + RUMUSAN CIPP
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-15" data-slide="15">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:380px;height:380px;top:-80px;right:-70px;background:#1d4ed8;opacity:0.12;"></div>
+        <div class="blob" style="width:260px;height:260px;bottom:-60px;left:-50px;background:#10b981;opacity:0.09;"></div>
+        <div class="blob" style="width:180px;height:180px;top:42%;left:14%;background:#fbbf24;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">11 · Penutup</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-4 reveal">Kesimpulan Laporan Penilaian</h2>
+        <div class="grid grid-cols-2 gap-5 reveal">
+            <div>
+                <p style="font-size:0.85rem;color:#b8c8e8;line-height:1.75;margin-bottom:14px;">Menerusi penilaian menggunakan <strong style="color:#f0f4ff;">Model CIPP Stufflebeam</strong>, program "Cita-Citaku Hebat" didapati <strong style="color:#34d399;">BERJAYA</strong> mencapai keempat-empat objektifnya dalam memberi pendedahan kerjaya awal kepada murid Tahun 4.</p>
+                <p style="font-size:0.85rem;color:#b8c8e8;line-height:1.75;margin-bottom:14px;">Sebanyak <strong style="color:#f0f4ff;">87% murid menunjukkan peningkatan pengetahuan kerjaya</strong> dan <strong style="color:#f0f4ff;">91% berpuas hati</strong> dengan pelaksanaan program. Ini membuktikan program ini relevan dan memberi impak positif kepada perkembangan murid.</p>
+                <p style="font-size:0.85rem;color:#b8c8e8;line-height:1.75;">Namun begitu, penilaian turut mengenal pasti beberapa aspek yang memerlukan penambahbaikan — terutamanya dari segi <strong style="color:#fbbf24;">kapasiti tempat, interaktiviti aktiviti, dan tempoh program</strong> — bagi memastikan program ini lebih berkesan pada masa hadapan.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:1rem 1.2rem;">
+                    <div style="font-size:0.72rem;color:#34d399;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">✅ Kekuatan Program</div>
+                    <ul style="font-size:0.8rem;color:#b8c8e8;line-height:1.7;list-style:none;padding:0;margin:0;">
+                        <li>✦ Perancangan program yang teratur dan sistematik</li>
+                        <li>✦ Guru BK yang berpengalaman dan terlatih</li>
+                        <li>✦ Kepuasan murid sangat tinggi (min 4.55)</li>
+                        <li>✦ Selari dengan kurikulum BK kebangsaan</li>
+                    </ul>
+                </div>
+                <div style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.22);border-radius:12px;padding:1rem 1.2rem;">
+                    <div style="font-size:0.72rem;color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">⚠ Aspek Penambahbaikan</div>
+                    <ul style="font-size:0.8rem;color:#b8c8e8;line-height:1.7;list-style:none;padding:0;margin:0;">
+                        <li>⚠ Kapasiti bilik terlalu sempit untuk 68 murid</li>
+                        <li>⚠ Aktiviti perlu lebih interaktif &amp; hands-on</li>
+                        <li>⚠ Tempoh 60 minit terlalu singkat</li>
+                        <li>⚠ Tambah ujian pra-pasca program</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 16: RUJUKAN
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-16" data-slide="16">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:340px;height:340px;top:-70px;left:-60px;background:#1d4ed8;opacity:0.09;"></div>
+        <div class="blob" style="width:220px;height:220px;bottom:-50px;right:-40px;background:#3b82f6;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="sec-badge reveal">Rujukan</div>
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold mb-5 reveal">Senarai Rujukan (APA Edisi ke-7)</h2>
+        <div style="display:flex;flex-direction:column;gap:10px;" class="reveal">
+            <div class="lbc" style="border-color:rgba(59,130,246,0.5);">
+                <p style="font-size:0.82rem;color:#b8c8e8;line-height:1.7;">Stufflebeam, D. L., &amp; Shinkfield, A. J. (2007). <em style="color:#f0f4ff;">Evaluation theory, models and applications.</em> Jossey-Bass.</p>
+            </div>
+            <div class="lbc" style="border-color:rgba(59,130,246,0.5);">
+                <p style="font-size:0.82rem;color:#b8c8e8;line-height:1.7;">Kementerian Pendidikan Malaysia. (2012). <em style="color:#f0f4ff;">Garis panduan program bimbingan dan kaunseling di sekolah.</em> Bahagian Pengurusan Sekolah Harian.</p>
+            </div>
+            <div class="lbc" style="border-color:rgba(59,130,246,0.5);">
+                <p style="font-size:0.82rem;color:#b8c8e8;line-height:1.7;">Mohd Najib Abdul Ghafar. (2001). <em style="color:#f0f4ff;">Penyelidikan pendidikan.</em> Universiti Teknologi Malaysia Press.</p>
+            </div>
+            <div class="lbc" style="border-color:rgba(59,130,246,0.5);">
+                <p style="font-size:0.82rem;color:#b8c8e8;line-height:1.7;">American School Counselor Association (ASCA). (2021). <em style="color:#f0f4ff;">ASCA national model: A framework for school counseling programs</em> (4th ed.). ASCA.</p>
+            </div>
+            <div class="lbc" style="border-color:rgba(59,130,246,0.5);">
+                <p style="font-size:0.82rem;color:#b8c8e8;line-height:1.7;">Zainudin Abu Bakar &amp; Mohd Salleh Abu. (2011). <em style="color:#f0f4ff;">Bimbingan dan kaunseling dalam pendidikan.</em> Universiti Teknologi Malaysia Press.</p>
+            </div>
+            <div class="lbc" style="border-color:rgba(59,130,246,0.5);">
+                <p style="font-size:0.82rem;color:#b8c8e8;line-height:1.7;">Mohammad Shah Azuan bin Abu Bakar. (2025). <em style="color:#f0f4ff;">Nota kuliah PBKK 3453: Penilaian program bimbingan dan kaunseling.</em> Institut Pendidikan Guru Kampus Darulaman.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLAID 17: TERIMA KASIH
+═══════════════════════════════════════════════════ -->
+<div class="slide slide-17" data-slide="17">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:500px;height:500px;top:-100px;right:-100px;background:#1d4ed8;opacity:0.18;"></div>
+        <div class="blob" style="width:320px;height:320px;bottom:-80px;left:-60px;background:#10b981;opacity:0.13;"></div>
+        <div class="blob" style="width:220px;height:220px;top:35%;left:10%;background:#fbbf24;opacity:0.09;"></div>
+    </div>
+    <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+    <div class="content text-center">
+        <div class="text-[72px] mb-3 animate-[float_3s_ease-in-out_infinite]">🙏</div>
+        <h1 class="font-display text-[clamp(2.4rem,5.5vw,4.2rem)] font-black bg-linear-to-br from-accent-1 via-accent-2 to-accent-3 bg-clip-text text-transparent tracking-tight mb-3 reveal">Terima Kasih</h1>
+        <p class="text-[clamp(0.9rem,1.4vw,1.1rem)] text-text-muted tracking-[4px] uppercase mb-6 reveal">Soalan &amp; Perbincangan</p>
+        <div class="grid grid-cols-3 gap-4 reveal" style="max-width:800px;margin:0 auto;">
+            <div class="cipp-card text-center">
+                <div style="font-size:1.3rem;margin-bottom:6px;">👨‍🎓</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#60a5fa;margin-bottom:2px;">Lam Ming Hong</div>
+                <div style="font-size:0.7rem;color:#7090b8;">Ahli Kumpulan</div>
+            </div>
+            <div class="cipp-card text-center">
+                <div style="font-size:1.3rem;margin-bottom:6px;">👨‍🎓</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#60a5fa;margin-bottom:2px;">Tan Chin Wei</div>
+                <div style="font-size:0.7rem;color:#7090b8;">Ahli Kumpulan</div>
+            </div>
+            <div class="cipp-card text-center">
+                <div style="font-size:1.3rem;margin-bottom:6px;">👨‍🎓</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#60a5fa;margin-bottom:2px;">Woon Liken</div>
+                <div style="font-size:0.7rem;color:#7090b8;">Ahli Kumpulan</div>
+            </div>
+        </div>
+        <div class="reveal" style="margin-top:1.2rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:0.8rem 1.5rem;display:inline-block;">
+            <div style="font-size:0.72rem;color:#7090b8;">Pensyarah · <strong style="color:#b8c8e8;">En. Mohammad Shah Azuan bin Abu Bakar</strong> · PBKK 3453 · IPGKDA</div>
+        </div>
+    </div>
+</div>
+
+</div>
+<!-- END DECK -->
+
+<!-- NAV CONTROLS -->
+<div class="nav-controls">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slide-dots" id="dots"></div>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+    <span class="slide-counter" id="counter">1 / 17</span>
+</div>
+
+<script>
+    let current = 1;
+    const total = document.querySelectorAll('.slide').length;
+    const dotsContainer = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    for (let i = 1; i <= total; i++) { const dot = document.createElement('div'); dot.className = 'dot' + (i===1?' active':''); dot.onclick = ()=>goToSlide(i); dotsContainer.appendChild(dot); }
+    function goToSlide(n) {
+        const prev = document.querySelector('.slide.active');
+        const next = document.querySelector('.slide[data-slide="'+n+'"]');
+        if(prev) prev.classList.remove('active');
+        if(next){next.classList.add('active'); animateSlide(next);}
+        current=n; updateNav();
+    }
+    function changeSlide(dir){let n=current+dir; if(n<1)n=total; if(n>total)n=1; goToSlide(n);}
+    function updateNav(){document.querySelectorAll('.dot').forEach((d,i)=>{d.classList.toggle('active',i+1===current);}); counter.textContent=current+' / '+total;}
+    document.addEventListener('keydown',(e)=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();changeSlide(1);} if(e.key==='ArrowLeft'){e.preventDefault();changeSlide(-1);}});
+    let tX=0;
+    document.addEventListener('touchstart',(e)=>{tX=e.touches[0].clientX;});
+    document.addEventListener('touchend',(e)=>{const d=tX-e.changedTouches[0].clientX; if(Math.abs(d)>50)changeSlide(d>0?1:-1);});
+
+    function animateSlide(slide){
+        slide.querySelectorAll('.reveal').forEach((el,i)=>{
+            el.style.transition='none'; el.style.opacity='0'; el.style.transform='translateY(18px)';
+            el.offsetHeight;
+            const delay=i*0.07;
+            el.style.transition='opacity 0.32s ease '+delay+'s, transform 0.32s ease '+delay+'s';
+            el.style.opacity='1'; el.style.transform='translateY(0px)';
+        });
+        animateEffects(slide);
+    }
+
+    function animateEffects(slide){
+        // Counters
+        slide.querySelectorAll('[data-count]:not(.counted)').forEach(el=>{
+            el.classList.add('counted');
+            const target=parseInt(el.dataset.count), suffix=el.dataset.suffix||'', prefix=el.dataset.prefix||'';
+            let cur=0; const step=target/40;
+            const t=setInterval(()=>{cur+=step; if(cur>=target){cur=target;clearInterval(t);} el.textContent=prefix+Math.round(cur).toLocaleString()+suffix;},28);
+        });
+        // Bar fills
+        slide.querySelectorAll('.bar-fill:not(.fill-init)').forEach((bar,i)=>{
+            bar.classList.add('fill-init');
+            bar.style.width='0%'; bar.style.transition='width 0.65s ease '+(i*0.09)+'s';
+            bar.offsetHeight; bar.style.width=bar.dataset.width+'%';
+        });
+        // Donut rings
+        slide.querySelectorAll('.donut-ring:not(.ring-init)').forEach(ring=>{
+            ring.classList.add('ring-init');
+            ring.style.strokeDashoffset='251.3'; ring.style.transition='stroke-dashoffset 0.85s ease';
+            ring.offsetHeight; ring.style.strokeDashoffset=251.3-(parseInt(ring.dataset.percent)/100)*251.3;
+        });
+    }
+
+    // Mouse spotlight
+    document.addEventListener('mousemove',(e)=>{
+        const s=document.querySelector('.mouse-spotlight');
+        if(s) s.style.background='radial-gradient(600px circle at '+e.clientX+'px '+e.clientY+'px, rgba(59,130,246,0.05), transparent 40%)';
+    });
+
+    // Particle canvas
+    window.initParticles=function(canvas,opts){
+        if(!canvas)return;
+        const ctx=canvas.getContext('2d');
+        canvas.width=canvas.offsetWidth; canvas.height=canvas.offsetHeight;
+        const interactive=opts.interactive!==false, count=opts.count||(interactive?50:16);
+        let mx=-1000,my=-1000;
+        const ps=Array.from({length:count},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.28,vy:(Math.random()-0.5)*0.28,size:Math.random()*2.3+0.7,alpha:Math.random()*0.32+0.09}));
+        if(interactive){canvas.addEventListener('mousemove',(e)=>{const r=canvas.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;}); canvas.addEventListener('mouseleave',()=>{mx=-1000;my=-1000;});}
+        (function animate(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ps.forEach(p=>{
+                if(interactive){const dx=p.x-mx,dy=p.y-my,dist=Math.sqrt(dx*dx+dy*dy); if(dist<110){const f=(110-dist)/110*2; p.vx+=(dx/dist)*f*0.1; p.vy+=(dy/dist)*f*0.1;}}
+                p.vx*=0.98; p.vy*=0.98; p.x+=p.vx; p.y+=p.vy;
+                if(p.x<0)p.x=canvas.width; if(p.x>canvas.width)p.x=0; if(p.y<0)p.y=canvas.height; if(p.y>canvas.height)p.y=0;
+                ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+                ctx.fillStyle='rgba(59,130,246,'+p.alpha+')'; ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        })();
+    };
+    document.querySelectorAll('.particle-canvas').forEach(c=>window.initParticles(c,{interactive:true,count:50}));
+    document.querySelectorAll('.particle-canvas-ambient').forEach(c=>window.initParticles(c,{interactive:false,count:16}));
+
+    try{animateSlide(document.querySelector('.slide.active'));}catch(e){console.warn(e);}
+</script>
+</body>
+</html>
